@@ -24,6 +24,30 @@
           "value": "严格递减性刻画四次幂情形中相邻希尔伯特函数值之差随指标的变化，并推出初始零项之后的每一项都为负。"
         }
       },
+      "review": {
+        "boundary_cases": "At index two the three summands are one hundred twenty, negative one hundred twenty and zero. For each admissible sequence index, the second binomial coefficient in the final summand has lower argument larger than its upper argument, so that summand vanishes.",
+        "correspondence": {
+          "conclusion": "The initial term is zero, and each following term is strictly smaller than the one immediately preceding it.",
+          "correspondence": "Natural indices with the same lower bound represent the source domain. The finite range includes both endpoints, the coefficients are cast to integers, and the usual integer order gives the stated direction.",
+          "definitions": "Each term adds an alternating product of two ordinary binomial coefficients for every summation index from zero through the sequence index.",
+          "hypotheses": "The comparison starts at integer index two and applies at every greater integer. The sum and the comparisons are taken in the integers.",
+          "reviewer": "site-review-i3_DI_oZbEuW-YyEhN_Jvd1yULHwQm7-cXAdFYgs4BU",
+          "scope": "The target covers all adjacent comparisons in Remark Three dot Four. The finite calculation from two through fifteen supports the preceding corollary about fourth powers.",
+          "source_statement": "Rosa M. Miró-Roig and Quang Hoa Tran suggest in Remark Three dot Four that their alternating binomial sums strictly decrease from an initial value of zero at index two."
+        },
+        "dependencies": "The target imports Mathlib and uses finite ranges, finite sums, ordinary natural binomial coefficients, integer arithmetic and integer order. The comparison scope comes from the paper’s statement.",
+        "domains": "The sequence indices and summation indices are nonnegative. The source lower bound and the finite range preserve both differences in the second binomial coefficient, and the values lie in the integers.",
+        "evidence": {
+          "audit_sha256": "76a02398edd55eefb4eea170d5d2a115c1328aeaa9cf17bd1e979529e7bc6d72",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c32b242983b8358eada4bcb1d28b5409be7b55774d23639bcd939329a6fcc85"
+        },
+        "nonvacuity": "The sequence begins at index two, and the first requested strict comparison compares the term at three with the initial term. Each later index also has a successor in the domain.",
+        "preparer": "site-publication-ccd4e22fdda2082e822d15b2801d6329059b77f1",
+        "reviewer": "site-review-i3_DI_oZbEuW-YyEhN_Jvd1yULHwQm7-cXAdFYgs4BU",
+        "source_sha256": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60",
+        "target_digest": "1a20e72d5e4e1577316a2dc32c5a3bc259db4f4ecd78c5bcdf7ac8c2a0a81a67"
+      },
       "source": {
         "authors": [
           "Rosa M. Miró-Roig",
@@ -35,7 +59,7 @@
         "revision": "ccd4e22fdda2082e822d15b2801d6329059b77f1",
         "sha256": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1a20e72d5e4e1577316a2dc32c5a3bc259db4f4ecd78c5bcdf7ac8c2a0a81a67"
     }
   }
