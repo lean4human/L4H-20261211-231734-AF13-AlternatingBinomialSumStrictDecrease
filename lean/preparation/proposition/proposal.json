@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, define\n\n$$S_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\binom{5n-4k}{2n-1}.$$",
+      "id": "sequence-definition",
+      "lean_fragment": "  let s : ℕ → ℤ := fun n =>\n    Finset.sum (Finset.range (n + 1)) (fun k =>\n      (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n        (Nat.choose (5 * n - 4 * k) (2 * n - 1) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The summation index $k$ runs through the integers from $0$ through $n$. The binomial coefficients are ordinary binomial coefficients, and the sum is taken in $\\mathbb{Z}$.",
+      "id": "index-and-integer-domain",
+      "lean_fragment": "  let s : ℕ → ℤ := fun n =>\n    Finset.sum (Finset.range (n + 1)) (fun k =>\n      (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n        (Nat.choose (5 * n - 4 * k) (2 * n - 1) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Miró-Roig and Tran give the initial value $S_2=0$ and report that examples suggest strict decrease.",
+      "id": "initial-value",
+      "lean_fragment": "  s 2 = 0 ∧ ∀ n : ℕ, 2 ≤ n → s (n + 1) < s n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $S_{n+1}<S_n$ for every integer $n\\ge 2$.",
+      "id": "strict-decrease",
+      "lean_fragment": "  s 2 = 0 ∧ ∀ n : ℕ, 2 ≤ n → s (n + 1) < s n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ccd4e22fdda2082e822d15b2801d6329059b77f1",
+  "reading": {
+    "en": {
+      "contribution": "This formalization defines the integer sequence with ordinary binomial coefficients and expresses strict decrease by comparing every term to its successor. It records the initial value stated in the paper.",
+      "credit": "Rosa M. Miró-Roig and Quang Hoa Tran define the sequence and propose strict decrease in Remark Three dot Four. Their preceding corollary verifies nonpositivity for indices from two through fifteen using Macaulay2.",
+      "motivation": "The sums arise as differences between consecutive values of a Hilbert function in the case of fourth powers. Strict decrease would give a negative value at every index after the initial zero.",
+      "statement": "For each integer $n\\ge 2$, define\n\n$$S_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\binom{5n-4k}{2n-1}.$$\n\nMiró-Roig and Tran give the initial value $S_2=0$ and report that examples suggest strict decrease. Prove or disprove that $S_{n+1}<S_n$ for every integer $n\\ge 2$.",
+      "title": "Strict Decrease of the Miró-Roig–Tran Alternating Binomial Sums"
+    },
+    "zh": {
+      "contribution": "这份形式化以通常的二项式系数定义整数数列，通过逐项比较后继项与当前项表达严格递减，并保留论文给出的初值。",
+      "credit": "Rosa M. Miró-Roig 与 Quang Hoa Tran 在备注三点四定义该数列，并依据计算实例提出严格递减。两人在前一条推论中用 Macaulay2 核验从二到十五的各项非正。",
+      "motivation": "这组整数和来自四次幂情形中相邻次数的希尔伯特函数值之差。若数列严格递减，则从初始零项之后的每一项都为负。",
+      "statement": "对每个整数 $n\\ge 2$，定义\n\n$$S_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\binom{5n-4k}{2n-1}.$$\n\nMiró-Roig 与 Tran 给出初值 $S_2=0$，并指出计算实例提示该数列严格递减。请证明或反驳，对每个整数 $n\\ge 2$ 都有 $S_{n+1}<S_n$。",
+      "title": "Miró-Roig 与 Tran 的交错二项式和的严格递减性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231734-AF13-AlternatingBinomialSumStrictDecrease",
+  "review_scope": {
+    "boundary_cases": "At index two the three summands are one hundred twenty, negative one hundred twenty and zero. For each admissible sequence index, the second binomial coefficient in the final summand has lower argument larger than its upper argument, so that summand vanishes.",
+    "correspondence": {
+      "conclusion": "The initial term is zero, and each following term is strictly smaller than the one immediately preceding it.",
+      "correspondence": "Natural indices with the same lower bound represent the source domain. The finite range includes both endpoints, the coefficients are cast to integers, and the usual integer order gives the stated direction.",
+      "definitions": "Each term adds an alternating product of two ordinary binomial coefficients for every summation index from zero through the sequence index.",
+      "hypotheses": "The comparison starts at integer index two and applies at every greater integer. The sum and the comparisons are taken in the integers.",
+      "reviewer": "site-review-i3_DI_oZbEuW-YyEhN_Jvd1yULHwQm7-cXAdFYgs4BU",
+      "scope": "The target covers all adjacent comparisons in Remark Three dot Four. The finite calculation from two through fifteen supports the preceding corollary about fourth powers.",
+      "source_statement": "Rosa M. Miró-Roig and Quang Hoa Tran suggest in Remark Three dot Four that their alternating binomial sums strictly decrease from an initial value of zero at index two."
+    },
+    "dependencies": "The target imports Mathlib and uses finite ranges, finite sums, ordinary natural binomial coefficients, integer arithmetic and integer order. The comparison scope comes from the paper’s statement.",
+    "domains": "The sequence indices and summation indices are nonnegative. The source lower bound and the finite range preserve both differences in the second binomial coefficient, and the values lie in the integers.",
+    "nonvacuity": "The sequence begins at index two, and the first requested strict comparison compares the term at three with the initial term. Each later index also has a successor in the domain.",
+    "preparer": "site-publication-ccd4e22fdda2082e822d15b2801d6329059b77f1",
+    "reviewer": "site-review-i3_DI_oZbEuW-YyEhN_Jvd1yULHwQm7-cXAdFYgs4BU",
+    "source_sha256": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60",
+    "target_digest": "1a20e72d5e4e1577316a2dc32c5a3bc259db4f4ecd78c5bcdf7ac8c2a0a81a67"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rosa M. Miró-Roig",
+      "Quang Hoa Tran"
+    ],
+    "locator": "Section Three, page seven of the arXiv preprint, Remark Three dot Four",
+    "path": "README.md",
+    "prior_credit": "Miró-Roig and Tran defined the sequence and suggested strict decrease on the basis of examples. The preceding corollary uses a finite check of nonpositivity.",
+    "revision": "ccd4e22fdda2082e822d15b2801d6329059b77f1",
+    "sha256": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60"
+  },
+  "source_digest": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60",
+  "sources": {
+    "README.md": {
+      "sha256": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let s : ℕ → ℤ := fun n =>\n    Finset.sum (Finset.range (n + 1)) (fun k =>\n      (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n        (Nat.choose (5 * n - 4 * k) (2 * n - 1) : ℤ))\n  s 2 = 0 ∧ ∀ n : ℕ, 2 ≤ n → s (n + 1) < s n\n",
+    "state": "preparing",
+    "target_digest": "1a20e72d5e4e1577316a2dc32c5a3bc259db4f4ecd78c5bcdf7ac8c2a0a81a67"
+  },
+  "target_id": "proposition"
+}

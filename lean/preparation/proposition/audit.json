@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The upper endpoint is included in the range. The second binomial coefficient there has upper argument equal to the sequence index and lower argument equal to twice that index minus one, so its value is zero throughout the source domain.",
+      "clause": "sequence-definition",
+      "conclusion": "The sum supplies the same integer sequence used in both the initial equality and the comparison between successive terms.",
+      "definitions": "The summand multiplies negative one raised to the summation index by the paper’s two ordinary binomial coefficients, using their original arguments in their original order.",
+      "dependencies": "The definition uses Mathlib finite sums and natural binomial coefficients. Both coefficients are cast into the integers before multiplication, and the alternating power is formed in the integers.",
+      "hypotheses": "For an index at least two and a summation index at most that index, five times the sequence index minus four times the summation index is at least the sequence index. Both differences in the second binomial coefficient are nonnegative.",
+      "nonvacuity": "The lower endpoint two is admissible, and the definition at that index has three summands with values one hundred twenty, negative one hundred twenty and zero.",
+      "quantifiers": "The paper defines the sequence for each integer index at least two, and the final Lean clause imposes that bound on every comparison.",
+      "scope_and_credit": "Rosa M. Miró-Roig and Quang Hoa Tran define this sum in Remark Three dot Four. Corollary Three dot Three links it to a Hilbert function difference for fourth powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero occurs at the start of the range, the sequence index occurs at its end, and the next integer lies outside the sum.",
+      "clause": "index-and-integer-domain",
+      "conclusion": "The sum and the two resulting sequence values in the comparison are integers, so the alternating signs and their contributions are retained.",
+      "definitions": "A finite range with upper bound one greater than the sequence index represents exactly the inclusive integer index set in the frozen manuscript.",
+      "dependencies": "Mathlib supplies the finite range and integer operations. Its natural binomial coefficient gives zero when the lower argument exceeds the upper argument.",
+      "hypotheses": "The nonnegative indices in the manuscript have unique natural number representatives. On this summation range both natural number subtractions agree with the ordinary integer differences.",
+      "nonvacuity": "Every admissible range contains zero, one and two, so the integer sum is taken over a nonempty finite set even at the least sequence index.",
+      "quantifiers": "For each admissible sequence index, the summation index runs through every integer from zero to the sequence index inclusive.",
+      "scope_and_credit": "The inclusive bounds and integer codomain follow from the displayed sum and the description of the sequence in the authors’ Remark Three dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the first term is one hundred twenty, the next is negative one hundred twenty, and the final binomial coefficient is zero because its lower argument is three and its upper argument is two.",
+      "clause": "initial-value",
+      "conclusion": "The first conjunct is exactly the initial equality stated by Miró-Roig and Tran. Its direct evaluation means the full target has the same truth value as the universal strict-decrease assertion.",
+      "definitions": "The initial term uses the same finite alternating sum as every subsequent term. Evaluating it at two uses summation indices zero, one and two.",
+      "dependencies": "The equality follows by evaluating the same ordinary binomial coefficients and performing the resulting integer addition.",
+      "hypotheses": "The initial term satisfies the lower bound on the sequence index, and ordinary binomial coefficients apply to all three terms.",
+      "nonvacuity": "The initial equality is a concrete assertion about an existing term, and the first adjacent comparison also begins at that term.",
+      "quantifiers": "The equality specifies one single sequence term, evaluated at the least sequence index in the paper’s domain.",
+      "scope_and_credit": "The paper explicitly states the initial value in Remark Three dot Four. The initial value supplies the starting point for the nonpositivity consequence mentioned there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison is between the terms at three and two. It is followed by a comparison at every larger index.",
+      "clause": "strict-decrease",
+      "conclusion": "At each index the next term is strictly smaller than the current term. Iterating adjacent comparisons gives strict decrease across the full domain, and strict decrease gives these adjacent comparisons.",
+      "definitions": "The successor selects the next term of the same sequence, and the comparison is the usual strict order on the integers.",
+      "dependencies": "The target expresses the comparisons using the same integer sum and ordinary strict order. Finite transitivity relates those comparisons to strict decrease on the whole index set.",
+      "hypotheses": "The lower bound two ensures that both indices in every comparison lie in the source domain. The claim has no upper bound.",
+      "nonvacuity": "The index two satisfies the antecedent, so the universal implication calls for an actual strict inequality already at the boundary.",
+      "quantifiers": "The universal statement ranges over every natural number at least two, in bijection with the integer indices at least two in the paper.",
+      "scope_and_credit": "The two authors suggest strict decrease in Remark Three dot Four. The preceding corollary records nonpositivity for the range from two to fifteen and the later paper passage studies an integer power sum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c32b242983b8358eada4bcb1d28b5409be7b55774d23639bcd939329a6fcc85",
+  "repository": "lean4human/L4H-20261211-231734-AF13-AlternatingBinomialSumStrictDecrease",
+  "reviewer_operation": "site-review-i3_DI_oZbEuW-YyEhN_Jvd1yULHwQm7-cXAdFYgs4BU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark Three dot Four gives the full sequence definition, integer domain, initial value and conjectured strict decrease. The frozen manuscript and Lean target reproduce both binomial coefficients and the alternating sign at every summation index and use the full comparison domain. The stated nonpositivity is a consequence of the initial equality and strict decrease and follows by comparing later terms to the initial term.",
+  "source_digest": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60",
+  "target_id": "proposition"
+}
