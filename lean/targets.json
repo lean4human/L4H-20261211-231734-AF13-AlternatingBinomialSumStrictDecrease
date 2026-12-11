@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-231734-AF13-AlternatingBinomialSumStrictDecrease",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, define\n\n$$S_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\binom{5n-4k}{2n-1}.$$\n\nMiró-Roig and Tran give the initial value $S_2=0$ and report that examples suggest strict decrease. Prove or disprove that $S_{n+1}<S_n$ for every integer $n\\ge 2$.",
+          "title": "Strict Decrease of the Miró-Roig–Tran Alternating Binomial Sums",
+          "value": "Strict decrease would describe how the consecutive Hilbert-function differences arising from fourth powers vary with the index, and would give a negative value at every index after the initial zero."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，定义\n\n$$S_n=\\sum_{k=0}^{n}(-1)^k\\binom{2n+2}{k}\\binom{5n-4k}{2n-1}.$$\n\nMiró-Roig 与 Tran 给出初值 $S_2=0$，并指出计算实例提示该数列严格递减。请证明或反驳，对每个整数 $n\\ge 2$ 都有 $S_{n+1}<S_n$。",
+          "title": "Miró-Roig 与 Tran 的交错二项式和的严格递减性",
+          "value": "严格递减性刻画四次幂情形中相邻希尔伯特函数值之差随指标的变化，并推出初始零项之后的每一项都为负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rosa M. Miró-Roig",
+          "Quang Hoa Tran"
+        ],
+        "locator": "Section Three, page seven of the arXiv preprint, Remark Three dot Four",
+        "path": "README.md",
+        "prior_credit": "Miró-Roig and Tran defined the sequence and suggested strict decrease on the basis of examples. The preceding corollary uses a finite check of nonpositivity.",
+        "revision": "ccd4e22fdda2082e822d15b2801d6329059b77f1",
+        "sha256": "f08c09c44f5e45eff83a888233ce13878ef56d22c8fc15c50785bd43f2df3b60"
+      },
+      "state": "preparing",
+      "target_digest": "1a20e72d5e4e1577316a2dc32c5a3bc259db4f4ecd78c5bcdf7ac8c2a0a81a67"
+    }
+  }
 }
